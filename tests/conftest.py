@@ -31,7 +31,7 @@ def mock_backend_error():
 def modify_backend_response():
     """Fixture catches real response from backend and modifies it before sending to client"""
 
-    def _mock(page: Page, api: str, modifier_function, delay_ms: int=0):
+    def _mock(page: Page, api: str, modifier_function):
         """Nested function which fetches response, modifies it with provided modifier_function,
         and then sends it to client."""
         def handle_route(route):

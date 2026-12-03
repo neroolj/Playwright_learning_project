@@ -138,7 +138,7 @@ def test_filters_combination(zooplus_dryfoodpage_pom) -> None:
             current_product = page.all_products().nth(id)
             price = page.product_price(current_product)
             name = page.product_name(current_product)
-            if not (float(min_price) <= price <= float(max_price) or re.match('Arion', name, re.IGNORECASE)):
+            if not (float(min_price) <= price <= float(max_price) and re.match('Arion', name, re.IGNORECASE)):
                 print(f'This combination failed: {name}: {price}')
                 result = False
                 break
